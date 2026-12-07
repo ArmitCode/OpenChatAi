@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Tailwind v4 defaults the `dark:` variant to `prefers-color-scheme`. We toggle
+   a `.dark` class on <html> ourselves (see app/page.tsx) so the user's manual
+   theme choice in Settings can override the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", "Vazirmatn", Tahoma, Arial, sans-serif;
+}
+
+/* Minimal syntax-highlight theme for rehype-highlight output (no external CSS file). */
+.hljs {
+  color: #e5e7eb;
+  background: transparent;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-literal,
+.hljs-section,
+.hljs-link {
+  color: #f472b6;
+}
+.hljs-string,
+.hljs-title,
+.hljs-name,
+.hljs-type,
+.hljs-attribute {
+  color: #86efac;
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet {
+  color: #fbbf24;
+}
+.hljs-comment,
+.hljs-quote,
+.hljs-deletion {
+  color: #9ca3af;
+  font-style: italic;
+}
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #60a5fa;
+}
+
+.prose :where(p, ul, ol, pre, table):not(:last-child) {
+  margin-bottom: 0.5em;
+}
+.prose a {
+  color: #bfdbfe;
+  text-decoration: underline;
+}
+.prose code:not(pre code) {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 0.25rem;
+  padding: 0.1em 0.35em;
+  font-size: 0.85em;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85em;
+}
+.prose th,
+.prose td {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.3em 0.5em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
